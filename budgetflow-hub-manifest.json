@@ -1,0 +1,12 @@
+{
+  "name": "BudgetFlow Hub",
+  "short_name": "BudgetFlow",
+  "start_url": "./budgetflow-hub.html",
+  "scope": "./budgetflow-hub.html",
+  "display": "standalone",
+  "background_color": "#F6F1E4",
+  "theme_color": "#D9A73C",
+  "icons": [
+    { "src": "budgetflow-hub-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

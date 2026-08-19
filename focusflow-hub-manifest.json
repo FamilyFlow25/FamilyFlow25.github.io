@@ -1,0 +1,12 @@
+{
+  "name": "FocusFlow Hub",
+  "short_name": "FocusFlow",
+  "start_url": "./focusflow-hub.html",
+  "scope": "./focusflow-hub.html",
+  "display": "standalone",
+  "background_color": "#FAF6EF",
+  "theme_color": "#E3A868",
+  "icons": [
+    { "src": "focusflow-hub-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
