@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>FamilyFlow Finance Pro — by FamilyFlow25</title>
+<meta name="description" content="FamilyFlow Finance Pro: a real, cloud-synced personal & family finance app. Budgets, bills, savings goals, debt payoff, net worth, multi-currency, 7 languages, dark mode, and full mobile apps for iPhone, Android, tablet and desktop.">
+<meta property="og:title" content="FamilyFlow Finance Pro">
+<meta property="og:description" content="Smart Personal & Family Finance Manager — real accounts, real cloud sync, real security.">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brand:#1c60ef; --brand-dark:#164bd4; --mint:#0ca678;
+    --ink:#0f172a; --sub:#475569; --line:#e2e8f0; --bg:#ffffff; --bg-soft:#f8fafc;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;font-family:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;}
+  a{color:inherit;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;text-decoration:none;}
+  .brand .mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;}
+  .nav-links{display:flex;gap:28px;font-size:14px;font-weight:600;color:var(--sub);}
+  .nav-links a:hover{color:var(--brand);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 22px;font-weight:700;font-size:14.5px;text-decoration:none;border:1px solid transparent;transition:.15s transform,.15s box-shadow,.15s background;}
+  .btn:active{transform:scale(.98);}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px -6px rgba(28,96,239,.5);}
+  .btn-primary:hover{background:var(--brand-dark);}
+  .btn-ghost{background:#fff;color:var(--ink);border-color:var(--line);}
+  .btn-ghost:hover{background:var(--bg-soft);}
+  .btn-lg{padding:16px 30px;font-size:16px;border-radius:14px;}
+
+  .hero{padding:76px 0 60px;background:radial-gradient(1100px 480px at 50% -120px, #eaf1ff 0%, rgba(234,241,255,0) 70%);}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#eef6ff;color:var(--brand-dark);font-weight:700;font-size:12.5px;padding:6px 14px;border-radius:999px;letter-spacing:.02em;}
+  h1{font-size:clamp(32px,5.2vw,54px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin:20px 0 18px;}
+  .hero p.lead{font-size:18px;color:var(--sub);max-width:640px;margin:0 0 30px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+  .fineprint{font-size:13px;color:#94a3b8;}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;}
+  .badge{font-size:12.5px;font-weight:600;color:var(--sub);background:var(--bg-soft);border:1px solid var(--line);padding:7px 12px;border-radius:999px;}
+
+  .mock{margin-top:56px;border-radius:22px;border:1px solid var(--line);background:#fff;box-shadow:0 30px 70px -30px rgba(15,23,42,.25);padding:22px;}
+  .mock-top{display:flex;gap:6px;margin-bottom:16px;}
+  .mock-top span{width:11px;height:11px;border-radius:50%;background:#e2e8f0;}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .stat{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:16px;}
+  .stat b{display:block;font-size:20px;margin-top:4px;}
+  .stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#94a3b8;font-weight:700;}
+  .stat.pos b{color:var(--mint);}
+  .stat.neg b{color:#e8590c;}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:18px;padding:14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;}
+  .bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--brand),#7fb0ff);display:block;}
+
+  section{padding:74px 0;}
+  .section-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;margin:0 0 12px;}
+  .section-head p{color:var(--sub);font-size:16px;margin:0;}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;}
+  .card .icon{width:42px;height:42px;border-radius:11px;background:#eef6ff;color:var(--brand);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;}
+  .card h3{font-size:16.5px;margin:0 0 8px;font-weight:700;}
+  .card p{font-size:14.5px;color:var(--sub);margin:0;}
+
+  .band{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .lang-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px;}
+  .lang-chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;display:flex;gap:8px;align-items:center;}
+  .currency-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px;}
+  .currency-chip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:13.5px;font-weight:700;color:var(--sub);}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .step{position:relative;padding-top:6px;}
+  .step .n{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:14px;}
+  .step h4{font-size:15px;margin:0 0 6px;font-weight:700;}
+  .step p{font-size:13.5px;color:var(--sub);margin:0;}
+
+  .security{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .sec-item{display:flex;gap:14px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:14px;}
+  .sec-item .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);margin-top:7px;flex:none;}
+  .sec-item h4{margin:0 0 4px;font-size:14.5px;font-weight:700;}
+  .sec-item p{margin:0;font-size:13.5px;color:var(--sub);}
+
+  .cta{text-align:center;background:linear-gradient(135deg,var(--brand),#0f2f8f);border-radius:28px;padding:64px 32px;color:#fff;}
+  .cta h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 14px;font-weight:800;}
+  .cta p{color:#dbe6ff;max-width:520px;margin:0 auto 30px;font-size:16px;}
+  .cta .btn-ghost{background:#fff;color:var(--brand-dark);border:none;}
+
+  footer{padding:44px 0;border-top:1px solid var(--line);}
+  .foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center;font-size:13.5px;color:#94a3b8;}
+  .foot-links{display:flex;gap:20px;}
+  .foot-links a{text-decoration:none;color:#94a3b8;}
+  .foot-links a:hover{color:var(--brand);}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .steps{grid-template-columns:repeat(2,1fr);}
+    .security{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">FF</span> FamilyFlow Finance Pro</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#languages">Languages &amp; Currencies</a>
+      <a href="#security">Security</a>
+      <a href="#get-started">Get Started</a>
+    </nav>
+    <a class="btn btn-primary" href="https://familyflow25-app-b6hi.vercel.app/en/register" id="open-app-top">Create Free Account</a>
+  </div>
+</header>
+
+<div id="top"></div>
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">● Real cloud accounts · not a spreadsheet</span>
+    <h1>The family finance app that actually syncs across your phone, tablet, and desktop.</h1>
+    <p class="lead">FamilyFlow Finance Pro is a real, secure, multi-device application — with your own private account, a real database, real dashboards, and real security. Add a transaction on your iPhone, see it instantly on your laptop.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="https://familyflow25-app-b6hi.vercel.app/en/register">Create Your Free Account</a>
+      <a class="btn btn-ghost btn-lg" href="https://familyflow25-app-b6hi.vercel.app/en/login">Log In</a>
+    </div>
+    <p class="fineprint">No spreadsheet. No Excel. No shared login — every customer gets their own private, secure account.</p>
+
+    <div class="badges">
+      <span class="badge">🔒 Row-level security</span>
+      <span class="badge">📱 Installable PWA</span>
+      <span class="badge">🌍 7 languages</span>
+      <span class="badge">💱 7 currencies</span>
+      <span class="badge">🌓 Dark &amp; light mode</span>
+      <span class="badge">☁️ Real-time cloud sync</span>
+    </div>
+
+    <div class="mock">
+      <div class="mock-top"><span></span><span></span><span></span></div>
+      <div class="stat-grid">
+        <div class="stat pos"><span>Total Balance</span><b>$8,420.50</b></div>
+        <div class="stat pos"><span>Monthly Income</span><b>$3,200.00</b></div>
+        <div class="stat neg"><span>Monthly Expenses</span><b>$1,940.00</b></div>
+        <div class="stat pos"><span>Savings Rate</span><b>39.4%</b></div>
+      </div>
+      <div class="bars">
+        <i style="height:40%"></i><i style="height:65%"></i><i style="height:50%"></i>
+        <i style="height:80%"></i><i style="height:55%"></i><i style="height:90%"></i>
+        <i style="height:70%"></i><i style="height:60%"></i><i style="height:85%"></i>
+        <i style="height:45%"></i><i style="height:75%"></i><i style="height:95%"></i>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Everything a family needs to manage money together</h2>
+      <p>Every feature below is fully functional and backed by your own private cloud database — not a demo.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="icon">📊</div><h3>Real Dashboards</h3><p>Total balance, income, expenses, savings rate and more — calculated live from your real accounts and transactions.</p></div>
+      <div class="card"><div class="icon">🧾</div><h3>Transactions &amp; Budgets</h3><p>Track income, expenses and transfers by category, with monthly budgets, progress bars and over-budget alerts.</p></div>
+      <div class="card"><div class="icon">🎯</div><h3>Savings Goals</h3><p>Emergency fund, vacation, a house — set a target, add money anytime, and watch your progress grow.</p></div>
+      <div class="card"><div class="icon">💳</div><h3>Debt Payoff Planner</h3><p>Compare the Debt Snowball and Debt Avalanche strategies side-by-side, with real payoff dates and interest saved.</p></div>
+      <div class="card"><div class="icon">🔔</div><h3>Bills &amp; Reminders</h3><p>Never miss a payment — bills are flagged upcoming, due today, or overdue, with real in-app notifications.</p></div>
+      <div class="card"><div class="icon">👨‍👩‍👧</div><h3>Family Mode</h3><p>Add family members and tag transactions to them to see who's spending what, and manage a shared household budget.</p></div>
+      <div class="card"><div class="icon">📈</div><h3>Net Worth &amp; 50/30/20</h3><p>Track assets vs. liabilities over time, and see your Needs/Wants/Savings split against a fully customizable target.</p></div>
+      <div class="card"><div class="icon">🗓️</div><h3>Financial Calendar</h3><p>See every bill, paycheck and recurring transaction laid out on a real calendar, month by month.</p></div>
+      <div class="card"><div class="icon">📤</div><h3>Export Anytime</h3><p>Download your transactions, budgets and annual reports as CSV or PDF — your data is always yours.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="languages">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Your language. Your currency. Your app.</h2>
+      <p>Language and currency are fully independent — pick any combination, and switch instantly without logging out.</p>
+    </div>
+    <div class="lang-row">
+      <span class="lang-chip">🇬🇧 English</span>
+      <span class="lang-chip">🇪🇸 Español</span>
+      <span class="lang-chip">🇫🇷 Français</span>
+      <span class="lang-chip">🇩🇪 Deutsch</span>
+      <span class="lang-chip">🇮🇹 Italiano</span>
+      <span class="lang-chip">🇵🇹 Português</span>
+      <span class="lang-chip">🇸🇦 العربية (RTL)</span>
+    </div>
+    <div class="currency-row">
+      <span class="currency-chip">EUR €</span>
+      <span class="currency-chip">USD $</span>
+      <span class="currency-chip">GBP £</span>
+      <span class="currency-chip">CAD CA$</span>
+      <span class="currency-chip">AUD A$</span>
+      <span class="currency-chip">CHF</span>
+      <span class="currency-chip">MAD DH</span>
+    </div>
+  </div>
+</section>
+
+<section id="get-started">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Up and running in minutes</h2>
+      <p>Works instantly in your browser, and installs like a native app on any device.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Create your account</h4><p>Sign up with your email — your data is private to you from the very first second.</p></div>
+      <div class="step"><div class="n">2</div><h4>Add your accounts</h4><p>Add a bank account, set your currency, and record your first income and expenses.</p></div>
+      <div class="step"><div class="n">3</div><h4>Install the app</h4><p>Add FamilyFlow to your home screen on iPhone, Android, tablet or desktop — it opens like a native app.</p></div>
+      <div class="step"><div class="n">4</div><h4>Stay in sync</h4><p>Log in from any device, anywhere — your budgets, goals and transactions are always up to date.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="security">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Built on real security, not promises</h2>
+      <p>Your financial data is protected by database-level Row Level Security — not just a login screen.</p>
+    </div>
+    <div class="security">
+      <div class="sec-item"><span class="dot"></span><div><h4>Private by default</h4><p>Every account, transaction, budget and goal is locked to your user ID at the database level — other users cannot query, see or modify it.</p></div></div>
+      <div class="sec-item"><span class="dot"></span><div><h4>Encrypted &amp; hashed</h4><p>Passwords are hashed and never stored or visible in plain text — not even to FamilyFlow25 administrators.</p></div></div>
+      <div class="sec-item"><span class="dot"></span><div><h4>Real password recovery</h4><p>Forgot your password? A secure reset link is emailed to you — no support ticket required.</p></div></div>
+      <div class="sec-item"><span class="dot"></span><div><h4>HTTPS everywhere</h4><p>Every connection between your device and your data is encrypted in transit.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>Ready to take control of your family's finances?</h2>
+      <p>Create your free FamilyFlow25 account and start tracking real money, in real time, on every device you own.</p>
+      <a class="btn btn-ghost btn-lg" href="https://familyflow25-app-b6hi.vercel.app/en/register">Open FamilyFlow Finance Pro →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© <span id="year"></span> FamilyFlow25. All rights reserved.</span>
+    <div class="foot-links">
+      <a href="https://familyflow25-app-b6hi.vercel.app/en/login">Log In</a>
+      <a href="https://familyflow25-app-b6hi.vercel.app/en/register">Create Account</a>
+      <a href="index.html">FamilyFlow25 Products</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
