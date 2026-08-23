@@ -1,0 +1,12 @@
+{
+  "name": "Etsy Seller Manager Pro",
+  "short_name": "Etsy Manager",
+  "start_url": "./etsy-seller-manager-pro.html",
+  "scope": "./etsy-seller-manager-pro.html",
+  "display": "standalone",
+  "background_color": "#F5F7FB",
+  "theme_color": "#7C3AED",
+  "icons": [
+    { "src": "etsy-seller-manager-pro-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
